@@ -32,7 +32,6 @@ class M3Sync(object):
         self.init_hooks()
         self.init_mailman3api()
         self.init_ldap()
-        self.logger.info(self.config)
 
     def init_hooks(self):
         """
@@ -54,6 +53,8 @@ class M3Sync(object):
         conf = dict(self.config.items('ldap'))
         self.ldap = Connection(
             Server(conf['host'], get_info=ALL),
+            self.logger.info(config['host'])
+            self.logger.info(config['bind_dn'])
             conf['bind_dn'], conf['bind_pwd'], auto_bind=True
         )
 
@@ -63,6 +64,7 @@ class M3Sync(object):
         """
         # set conf api
         conf = dict(self.config.items('mailman3'))
+        self.logger.info('http://{0}:{1}/3.1'.format(conf['host'], conf['port']))
         self.m3 = Mailman3Client(
             'http://{0}:{1}/3.1'.format(conf['host'], conf['port']),
             conf['user'], conf['pwd']
