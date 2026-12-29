@@ -32,6 +32,7 @@ class M3Sync(object):
         self.init_hooks()
         self.init_mailman3api()
         self.init_ldap()
+        self.logger.info(self.config)
 
     def init_hooks(self):
         """
